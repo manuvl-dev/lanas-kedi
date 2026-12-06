@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F0E8E4;
+  --color-rose: #C06070;
+  --color-sage: #D0D0B8;
+  --color-chocolate: #403020;
+  --color-pink-light: #E0C0C0;
+}
