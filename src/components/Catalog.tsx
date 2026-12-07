@@ -9,7 +9,7 @@ const WHATSAPP_NUMBER = "569XXXXXXXX";
 const categoryOrder = [
   "Lanas",
   "Lanas de Bebé",
-  "Hilos Acrílicos",
+  "Hilos acrílicos",
   "Algodones",
 ];
 
@@ -22,119 +22,197 @@ function formatPrice(price: number) {
 }
 
 function ProductCard({ product }: { product: Product }) {
-  const [selectedColor, setSelectedColor] = useState<ProductColor>(
-    product.colors[0]
+  const [selectedColor, setSelectedColor] = useState<ProductColor | null>(
+    product.colors[0] ?? null
   );
+
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const brandId = `marca-${product.brand
     .toLowerCase()
     .replaceAll(" ", "-")}`;
 
+  if (!selectedColor) return null;
+
+  const whatsappMessage =
+    `¡Hola! Me interesa este producto:\n\n` +
+    `Marca: ${product.brand}\n` +
+    `Categoría: ${product.category}\n` +
+    `Código: ${selectedColor.code}\n` +
+    `Precio: ${formatPrice(product.price)}\n` +
+    `Disponibilidad: ${selectedColor.status}`;
+
   return (
     <article
       id={brandId}
-      className="scroll-mt-8 overflow-hidden rounded-2xl border border-chocolate/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+      className="mx-auto w-full max-w-4xl scroll-mt-8 overflow-hidden rounded-2xl border border-chocolate/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
     >
-      {/* Imagen del color seleccionado */}
-      <div className="flex aspect-[16/9] flex-col items-center justify-center gap-2 bg-sage/30">
-        <span className="text-7xl">{selectedColor.image}</span>
+      <div className="p-5 md:p-7">
 
-        <span className="text-sm font-medium text-chocolate">
-          {selectedColor.name}
-        </span>
-      </div>
-
-      {/* Información del producto */}
-      <div className="p-5">
+        {/* Información del producto */}
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-xs uppercase tracking-widest text-chocolate/60">
               {product.category}
             </p>
 
-            <h4 className="mt-1 font-serif text-xl text-chocolate">
+            <h4 className="mt-1 font-serif text-2xl text-chocolate">
               {product.brand}
             </h4>
           </div>
 
-          <span className="whitespace-nowrap font-semibold text-chocolate">
+          <span className="whitespace-nowrap font-semibold text-lg text-chocolate">
             {formatPrice(product.price)}
           </span>
         </div>
 
-        {/* Selector de colores */}
-        <div className="mt-5">
-          <p className="mb-3 text-sm font-semibold text-chocolate">
-            Selecciona un color
-          </p>
+        {/* Selector de tonalidades */}
+        <div className="mt-6">
+          <label className="mb-2 block text-sm font-semibold text-chocolate">
+            Selecciona una tonalidad
+          </label>
 
-          <div className="flex flex-wrap gap-2">
-            {product.colors.map((color) => {
-              const isSelected = selectedColor.name === color.name;
-              const isUnavailable = color.status === "Agotado";
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setDropdownOpen(!dropdownOpen)}
+              aria-expanded={dropdownOpen}
+              className="flex w-full items-center justify-between rounded-xl border border-chocolate/20 bg-cream/40 px-4 py-3 text-left text-chocolate transition-colors hover:border-rose"
+            >
+              <span>
+                Código{" "}
+                <strong className="ml-1">{selectedColor.code}</strong>
+              </span>
 
-              return (
-                <button
-                  key={color.name}
-                  type="button"
-                  onClick={() => setSelectedColor(color)}
-                  disabled={isUnavailable}
-                  aria-pressed={isSelected}
-                  title={color.status}
-                  className={`rounded-full border px-3 py-1.5 text-sm transition-all ${
-                    isSelected
-                      ? "border-rose bg-rose text-white"
-                      : "border-chocolate/20 text-chocolate hover:border-rose"
-                  } ${
-                    isUnavailable
-                      ? "cursor-not-allowed opacity-40 line-through"
-                      : ""
-                  }`}
-                >
-                  {color.name}
-                </button>
-              );
-            })}
+              <svg
+                className={`h-5 w-5 transition-transform ${
+                  dropdownOpen ? "rotate-180" : ""
+                }`}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path
+                  d="m6 9 6 6 6-6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            {dropdownOpen && (
+              <div className="absolute left-0 right-0 top-full z-20 mt-2 max-h-64 overflow-y-auto rounded-xl border border-chocolate/10 bg-white p-3 shadow-lg">
+                <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-6">
+                  {product.colors.map((color) => {
+                    const isSelected =
+                      selectedColor.code === color.code;
+
+                    return (
+                      <button
+                        key={color.code}
+                        type="button"
+                        onClick={() => {
+                          setSelectedColor(color);
+                          setDropdownOpen(false);
+                        }}
+                        aria-pressed={isSelected}
+                        className={`rounded-lg border px-2 py-2 text-sm font-medium transition-colors ${
+                          isSelected
+                            ? "border-rose bg-rose text-white"
+                            : "border-chocolate/15 text-chocolate hover:border-rose hover:bg-cream"
+                        }`}
+                      >
+                        {color.code}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
+        </div>
 
-          {/* Estado del color seleccionado */}
-          <div className="mt-4 flex items-center gap-2">
+        {/* Fotografías del color seleccionado */}
+        <div className="mt-5">
+          <div className="mb-3 flex items-center justify-between">
+            <p className="text-sm font-semibold text-chocolate">
+              Código {selectedColor.code}
+            </p>
+
             <span
-              className={`h-2 w-2 rounded-full ${
+              className={`text-xs font-medium ${
                 selectedColor.status === "Disponible"
-                  ? "bg-green-600"
-                  : "bg-red-500"
+                  ? "text-green-700"
+                  : "text-red-600"
               }`}
-            />
-
-            <span className="text-xs text-chocolate/70">
+            >
               {selectedColor.status}
             </span>
           </div>
 
-          {/* Botón de WhatsApp según disponibilidad */}
-          {selectedColor.status === "Disponible" ? (
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                `¡Hola! Me interesa este producto:\n\nMarca: ${product.brand}\nCategoría: ${product.category}\nColor: ${selectedColor.name}\nPrecio: ${formatPrice(product.price)}`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1DA851]"
-            >
-              <FaWhatsapp size={20} />
-              Lo quiero
-            </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              className="mt-5 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-gray-300 px-5 py-3 text-sm font-semibold text-gray-500"
-            >
-              Agotado
-            </button>
-          )}
+          <div className="grid grid-cols-2 gap-3 md:gap-5">
+            <div>
+              <div className="flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-sage/30">
+                {selectedColor.image ? (
+                  <img
+                    src={selectedColor.image}
+                    alt={`Ovillo Favori código ${selectedColor.code}`}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="text-5xl">🧶</span>
+                )}
+              </div>
+
+              <p className="mt-2 text-center text-xs text-chocolate/60">
+                Ovillo
+              </p>
+            </div>
+
+            <div>
+              <div className="flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-sage/30">
+                {selectedColor.detailImage ? (
+                  <img
+                    src={selectedColor.detailImage}
+                    alt={`Textura Favori código ${selectedColor.code}`}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <span className="text-5xl">🧵</span>
+                )}
+              </div>
+
+              <p className="mt-2 text-center text-xs text-chocolate/60">
+                Textura
+              </p>
+            </div>
+          </div>
         </div>
+
+        {/* Botón de WhatsApp */}
+        {selectedColor.status === "Disponible" ? (
+          <a
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+              whatsappMessage
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1DA851]"
+          >
+            <FaWhatsapp size={20} />
+            Lo quiero
+          </a>
+        ) : (
+          <button
+            type="button"
+            disabled
+            className="mt-6 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full bg-gray-300 px-5 py-3 text-sm font-semibold text-gray-500"
+          >
+            Agotado
+          </button>
+        )}
       </div>
     </article>
   );
@@ -182,14 +260,20 @@ function Catalog() {
               </div>
 
               {/* Productos */}
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {categoryProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                  />
-                ))}
-              </div>
+              {categoryProducts.length > 0 ? (
+                <div className="grid grid-cols-1 gap-6">
+                  {categoryProducts.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p className="rounded-xl bg-white/60 px-5 py-8 text-center text-sm text-chocolate/60">
+                  Próximamente encontrarás productos de esta colección.
+                </p>
+              )}
             </div>
           );
         })}
