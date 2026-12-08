@@ -33,6 +33,16 @@ export async function getProducts(): Promise<Product[]> {
   if (error) {
     throw error;
   }
+  console.log(
+  "Colores recibidos desde Supabase:",
+  data.flatMap((product) =>
+    product.colores.map((color) => ({
+      codigo: color.codigo_color,
+      disponible: color.disponible,
+      activa: color.activa,
+    }))
+  )
+  );
 
   return data.map((product) => {
     // Normalizar relaciones
