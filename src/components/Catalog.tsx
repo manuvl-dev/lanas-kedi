@@ -42,8 +42,8 @@ function ProductCard({ product }: { product: Product }) {
     `Marca: ${product.brand}\n` +
     `Categoría: ${product.category}\n` +
     `Código: ${selectedColor.code}\n` +
-    `Precio: ${formatPrice(product.price)}\n` +
-    `Disponibilidad: ${selectedColor.status}`;
+    `Precio: ${formatPrice(product.price)}\n\n` +
+    `Foto del producto:\n${selectedColor.image}`;
 
   return (
     <article
@@ -255,7 +255,7 @@ function Catalog() {
     >
       {/* Encabezado */}
       <div className="mb-10 text-center">
-        <h2 className="mt-2 font-serif text-3xl text-rose md:text-4xl">
+        <h2 className="mt-2 font-serif text-5xl text-rose md:text-5xl">
           Nuestro catálogo
         </h2>
 

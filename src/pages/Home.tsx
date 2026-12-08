@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import CategoryCard from "../components/CategoryCard";
 import Catalog from "../components/Catalog";
+import Footer from "../components/Footer";
 
 import type { Category } from "../data/categories";
 import { getCategories } from "../services/categoryService";
@@ -76,7 +77,7 @@ function Home() {
           id="categorias"
           className="mx-auto max-w-7xl px-6 pt-6 pb-16"
         >
-          <h2 className="mb-8 text-center font-serif text-2xl text-chocolate">
+          <h2 className="mb-8 text-center font-serif text-4xl text-chocolate">
             Descubre nuestras colecciones
           </h2>
 
@@ -102,6 +103,8 @@ function Home() {
 
         {/* Catálogo */}
         <Catalog />
+        {/* Footer */}
+        <Footer />
       </main>
     </div>
   );
