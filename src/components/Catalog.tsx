@@ -1,10 +1,10 @@
 
-import { useState } from "react";
-import { products } from "../data/products";
+import { useEffect, useState } from "react";
 import type { Product, ProductColor } from "../data/products";
+import { getProducts } from "../services/productService";
 import { FaWhatsapp } from "react-icons/fa6";
 
-const WHATSAPP_NUMBER = "569XXXXXXXX";
+const WHATSAPP_NUMBER = "56937077412";
 
 const categoryOrder = [
   "Lanas",
@@ -48,7 +48,6 @@ function ProductCard({ product }: { product: Product }) {
       className="mx-auto w-full max-w-4xl scroll-mt-8 overflow-hidden rounded-2xl border border-chocolate/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
     >
       <div className="p-5 md:p-7">
-
         {/* Información del producto */}
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -80,8 +79,7 @@ function ProductCard({ product }: { product: Product }) {
               className="flex w-full items-center justify-between rounded-xl border border-chocolate/20 bg-cream/40 px-4 py-3 text-left text-chocolate transition-colors hover:border-rose"
             >
               <span>
-                Código{" "}
-                <strong className="ml-1">{selectedColor.code}</strong>
+                Código <strong className="ml-1">{selectedColor.code}</strong>
               </span>
 
               <svg
@@ -158,7 +156,7 @@ function ProductCard({ product }: { product: Product }) {
                 {selectedColor.image ? (
                   <img
                     src={selectedColor.image}
-                    alt={`Ovillo Favori código ${selectedColor.code}`}
+                    alt={`Ovillo ${product.brand} código ${selectedColor.code}`}
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -176,7 +174,7 @@ function ProductCard({ product }: { product: Product }) {
                 {selectedColor.detailImage ? (
                   <img
                     src={selectedColor.detailImage}
-                    alt={`Textura Favori código ${selectedColor.code}`}
+                    alt={`Textura ${product.brand} código ${selectedColor.code}`}
                     className="h-full w-full object-cover"
                   />
                 ) : (
@@ -219,6 +217,26 @@ function ProductCard({ product }: { product: Product }) {
 }
 
 function Catalog() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function loadProducts() {
+      try {
+        const data = await getProducts();
+        setProducts(data);
+      } catch (err) {
+        console.error("Error al cargar productos:", err);
+        setError("No fue posible cargar los productos.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadProducts();
+  }, []);
+
   return (
     <section
       id="catalogo"
@@ -259,8 +277,15 @@ function Catalog() {
                 </h3>
               </div>
 
-              {/* Productos */}
-              {categoryProducts.length > 0 ? (
+              {loading ? (
+                <p className="rounded-xl bg-white/60 px-5 py-8 text-center text-sm text-chocolate/60">
+                  Cargando productos...
+                </p>
+              ) : error ? (
+                <p className="rounded-xl bg-white/60 px-5 py-8 text-center text-sm text-red-600">
+                  {error}
+                </p>
+              ) : categoryProducts.length > 0 ? (
                 <div className="grid grid-cols-1 gap-6">
                   {categoryProducts.map((product) => (
                     <ProductCard

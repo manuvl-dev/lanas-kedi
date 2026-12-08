@@ -12,66 +12,8 @@ export interface Product {
   category: string;
   price: number;
   colors: ProductColor[];
-}
+};
 
-const createColors = (codes: string[]): ProductColor[] =>
-  codes.map((code) => ({
-    code,
-    image: "",
-    detailImage: "",
-    status: "Disponible",
-  }));
-
-export const products: Product[] = [
-  // LANAS
-  {
-    id: "favori",
-    brand: "Favori",
-    category: "Lanas",
-    price: 2200,
-    colors: createColors([
-      "000",
-      "005",
-      "011",
-      "014",
-      "015",
-      "018",
-      "019",
-      "022",
-      "027",
-      "028",
-      "033",
-      "034",
-      "035",
-      "036",
-      "045",
-      "059",
-      "060",
-      "061",
-      "077",
-      "078",
-      "083",
-      "087",
-      "088",
-      "099",
-      "103",
-      "104",
-      "107",
-      "113",
-      "114",
-      "119",
-      "120",
-      "132",
-      "135",
-      "138",
-      "145",
-      "146",
-      "147",
-      "150",
-      "220",
-      "999"
-    ]),
-  },
 
   /*
   // MARCAS DE PRUEBA - LANAS
@@ -149,4 +91,4 @@ export const products: Product[] = [
     colors: createColors(["001", "002"]),
   },
   */
-];
+
