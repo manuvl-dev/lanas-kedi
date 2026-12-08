@@ -1,77 +1,20 @@
+import { Routes, Route } from "react-router-dom";
 
-import Navbar from "./components/Navbar";
-import CategoryCard from "./components/CategoryCard";
-import { categories } from "./data/categories";
-import Catalog from "./components/Catalog";
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Admin from "./pages/Admin";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
-    <div className="min-h-screen bg-cream">
-      <Navbar />
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
 
-      <main>
-        {/* Portada */}
-        <section className="flex flex-col items-center px-6 pt-12 pb-8 text-center md:pt-14 md:pb-12">
-
-          {/* Título con corazón decorativo */}
-          <div className="relative inline-block">
-            <h1 className="font-['Dancing_Script'] text-5xl font-bold tracking-wide text-chocolate md:text-9xl">
-              Lanas Kedi
-            </h1>
-
-            {/* Corazón dibujado a mano */}
-            <svg
-              viewBox="0 0 90 85"
-              className="absolute -right-12 -top-5 h-14 w-14 rotate-6 md:-right-16 md:-top-7 md:h-20 md:w-20"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M43 64 C35 55 16 40 20 25 C24 10 40 17 44 32 C50 16 68 13 73 28 C79 43 57 57 43 64Z"
-                stroke="#C06070"
-                strokeWidth="5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-
-              <path
-                d="M12 13 L3 5 M77 8 L84 0 M82 34 L90 32"
-                stroke="#C06070"
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
-
-          <p className="mt-3 text-sm tracking-[0.2em] text-chocolate/70 md:text-base">
-            Lanas que abrigan, ideas que crean
-          </p>
-        </section>
-
-        {/* Categorías */}
-        <section
-          id="categorias"
-          className="mx-auto max-w-7xl px-6 pt-6 pb-16"
-        >
-          <h2 className="mb-8 text-center font-serif text-3xl text-chocolate">
-            Descubre nuestras colecciones
-          </h2>
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((category) => (
-              <CategoryCard
-                key={category.name}
-                category={category}
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Catálogo */}
-        <Catalog />
-      </main>
-    </div>
+      <Route element={<ProtectedRoute />}>
+        <Route path="/admin" element={<Admin />} />
+      </Route>
+    </Routes>
   );
 }
 

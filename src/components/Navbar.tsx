@@ -84,7 +84,12 @@ function Navbar() {
     setIsCategoryOpen(false);
   }
 
-  return (
+return (
+  <>
+    {/* Franja superior */}
+    <div className="h-3 w-full bg-rose" />
+
+    {/* Navbar */}
     <header className="w-full border-b border-chocolate/10">
       <div className="mx-auto flex h-28 max-w-7xl items-start justify-between px-6 md:grid md:grid-cols-[auto_1fr_auto] md:gap-8">
 
@@ -274,9 +279,9 @@ function Navbar() {
           </a>
         </div>
 
-      </div>
+     </div>
     </header>
-  );
+  </>
+);
 }
-
 export default Navbar;
