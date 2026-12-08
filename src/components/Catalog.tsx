@@ -22,6 +22,9 @@ function formatPrice(price: number) {
 }
 
 function ProductCard({ product }: { product: Product }) {
+  const sortedColors = [...product.colors].sort(
+    (a, b) => Number(a.code) - Number(b.code)
+  );
   const [selectedColor, setSelectedColor] = useState<ProductColor | null>(
     product.colors[0] ?? null
   );
@@ -103,7 +106,7 @@ function ProductCard({ product }: { product: Product }) {
             {dropdownOpen && (
               <div className="absolute left-0 right-0 top-full z-20 mt-2 max-h-64 overflow-y-auto rounded-xl border border-chocolate/10 bg-white p-3 shadow-lg">
                 <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 md:grid-cols-6">
-                  {product.colors.map((color) => {
+                  {sortedColors.map((color) => {
                     const isSelected =
                       selectedColor.code === color.code;
 
@@ -225,6 +228,14 @@ function Catalog() {
     async function loadProducts() {
       try {
         const data = await getProducts();
+        console.log(
+          "Productos cargados:",
+          data.map((product) => ({
+            marca: product.brand,
+            codigos: product.colors.map((color) => color.code),
+          }))
+        );
+
         setProducts(data);
       } catch (err) {
         console.error("Error al cargar productos:", err);
