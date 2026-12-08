@@ -27,7 +27,7 @@ function Footer() {
               </h2>
 
               <p className="text-xs text-cream/80">
-                El color de tus ideas, hilo a hilo.
+                Lanas que abrigan, ideas que crean
               </p>
             </div>
           </div>

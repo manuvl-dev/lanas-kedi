@@ -37,13 +37,18 @@ function ProductCard({ product }: { product: Product }) {
 
   if (!selectedColor) return null;
 
+  const productPreviewUrl =
+    `https://lanas-kedi.vercel.app/producto/` +
+    `${encodeURIComponent(product.brand)}/` +
+    `${encodeURIComponent(selectedColor.code)}`;
+
   const whatsappMessage =
     `¡Hola! Me interesa este producto:\n\n` +
     `Marca: ${product.brand}\n` +
     `Categoría: ${product.category}\n` +
     `Código: ${selectedColor.code}\n` +
     `Precio: ${formatPrice(product.price)}\n\n` +
-    `Foto del producto:\n${selectedColor.image}`;
+    `${productPreviewUrl}`;
 
   return (
     <article

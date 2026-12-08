@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/producto/:brand/:code",
+      "destination": "/api/product-preview?brand=:brand&code=:code"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
