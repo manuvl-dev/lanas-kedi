@@ -36,7 +36,7 @@ function Home() {
 
       <main>
         {/* Portada */}
-        <section className="flex flex-col items-center px-6 pt-12 pb-8 text-center md:pt-14 md:pb-12">
+        <section className="flex flex-col items-center px-6 pt-20 pb-8 text-center md:pt-24 md:pb-12">
           <div className="relative inline-block">
             <h1 className="font-['Dancing_Script'] text-5xl font-bold tracking-wide text-chocolate md:text-9xl">
               Lanas Kedi

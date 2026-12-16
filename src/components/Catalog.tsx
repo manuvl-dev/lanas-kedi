@@ -260,11 +260,11 @@ function Catalog() {
     >
       {/* Encabezado */}
       <div className="mb-10 text-center">
-        <h2 className="mt-2 font-serif text-5xl text-rose md:text-5xl">
+        <h2 className="mt-10 font-serif text-5xl text-chocolate md:text-5xl">
           Nuestro catálogo
         </h2>
 
-        <p className="mt-3 text-sm text-chocolate md:text-base">
+        <p className="mt-2 text-sm text-rose  md:text-base">
           Encuentra los materiales ideales para tus próximos proyectos.
         </p>
       </div>

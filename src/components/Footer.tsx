@@ -9,7 +9,7 @@ import {
 function Footer() {
   return (
     <footer className="bg-chocolate text-cream">
-      <div className="mx-auto max-w-7xl px-6 py-6">
+      <div className="mx-auto max-w-7xl px-6 py-4">
 
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
 
@@ -18,7 +18,7 @@ function Footer() {
             <img
               src="/logo.webp"
               alt="Lanas Kedi"
-              className="h-16 w-16 rounded-full bg-cream object-contain"
+              className="h-18 w-18 rounded-full bg-cream object-contain"
             />
 
             <div>
@@ -70,7 +70,7 @@ function Footer() {
               </a>
 
               <a
-                href="#"
+                href="https://wa.me/56937077412"
                 aria-label="WhatsApp"
                 className="transition-colors hover:text-pink-light"
               >
